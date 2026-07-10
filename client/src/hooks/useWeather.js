@@ -14,7 +14,8 @@ export const useWeather = () => {
     setData(null);
     
     try {
-      const response = await axios.get(`http://localhost:3000/api/weather?city=${city}`);
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const response = await axios.get(`${apiUrl}/api/weather?city=${city}`);
       setData(response.data);
     } catch (err) {
       setError(err.response?.data?.error || err.message || 'Failed to fetch weather data');
